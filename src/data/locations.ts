@@ -31,7 +31,7 @@ export const locations: ClubLocation[] = [
     phone: "+918920393482",
     whatsapp: "918920393482",
     mapEmbedUrl:
-      "https://www.google.com/maps/embed?pb=!1m28!1m12!1m3!1d736.0790452279751!2d77.36810851283862!3d28.64768702681626!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!4m13!3e6!4m5!1s0x390cef5a28cf6bb3%3A0xd59556f6a44cb224!2sSikka%20Karmic%20Greens%2C%20Sector%2078%2C%20Noida%2C%20Uttar%20Pradesh%20201305%2C%20India!3m2!1d28.561518099999997!2d77.3844314!4m5!1s0x390cfbafc67ddc63%3A0x7fb3f6aacf2a27c7!2sDancing%20Balls%20-%20Snooker%20%26%20Pool%20Club%2C%20First%20Floor%2C%20Nipun%20Wonder%20Mall%2C%20above%20More%20Supermarket%2C%20Shakti%20Khand%202%2C%20Indirapuram%2C%20Ghaziabad%2C%20Uttar%20Pradesh%20201014!3m2!1d28.647313699999998!2d77.36878039999999!5e0!3m2!1sen!2sin!4v1795429363333!5m2!1sen!2sin",
+      "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3501.4142145265882!2d77.36878039999999!3d28.6473137!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfbafc67ddc63%3A0x7fb3f6aacf2a27c7!2sDancing%20Balls%20-%20Snooker%20%26%20Pool%20Club!5e0!3m2!1sen!2sin!4v1795430611909!5m2!1sen!2sin",
     lat: 28.648018979545547,
     lng: 77.3685964255287,
     hours: [
