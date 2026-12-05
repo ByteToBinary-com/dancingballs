@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone } from "lucide-react";
-import { locations } from "@/data/locations";
+import { locations, type ClubLocation } from "@/data/locations";
 
-const Navbar = () => {
+const Navbar = ({ contactBranch }: { contactBranch: ClubLocation }) => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
 
@@ -43,9 +43,9 @@ const Navbar = () => {
             </Link>
           ))}
           <a
-            href={`tel:${locations[0].phone}`}
+            href={`tel:${contactBranch.phone}`}
             className="flex items-center gap-2 bg-primary text-primary-foreground px-4 py-2 rounded-lg text-sm font-semibold hover:opacity-90 transition-opacity"
-            aria-label="Call Dancing Balls"
+            aria-label={`Call ${contactBranch.shortName} branch`}
           >
             <Phone className="w-4 h-4" />
             Call Now
@@ -74,7 +74,8 @@ const Navbar = () => {
             </Link>
           ))}
           <a
-            href={`tel:${locations[0].phone}`}
+            href={`tel:${contactBranch.phone}`}
+            aria-label={`Call ${contactBranch.shortName} branch`}
             className="flex items-center justify-center gap-2 mt-4 bg-primary text-primary-foreground px-4 py-3 rounded-lg text-sm font-semibold"
           >
             <Phone className="w-4 h-4" />

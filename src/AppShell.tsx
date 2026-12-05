@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useLocation } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -14,6 +14,9 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const AppShell = () => {
+  const { pathname } = useLocation();
+  const branchPath = pathname.replace(/\/+$/, "").toLowerCase();
+  const contactBranch = locations.find(({ slug }) => branchPath === `/${slug}`) ?? locations[0];
   const [queryClient] = useState(() => new QueryClient());
 
   return (
@@ -21,7 +24,7 @@ const AppShell = () => {
       <TooltipProvider>
         <Toaster />
         <Sonner />
-        <Navbar />
+        <Navbar contactBranch={contactBranch} />
         <main>
           <Routes>
             <Route path="/" element={<Index />} />
@@ -30,14 +33,14 @@ const AppShell = () => {
               <Route
                 key={location.slug}
                 path={`/${location.slug}`}
-                element={<LocationPage />}
+                element={<LocationPage location={location} />}
               />
             ))}
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
         <Footer />
-        <StickyCallBar />
+        <StickyCallBar contactBranch={contactBranch} />
       </TooltipProvider>
     </QueryClientProvider>
   );
