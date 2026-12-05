@@ -1,20 +1,16 @@
-import { Navigate, useLocation as useRouterLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { MapPin, Phone, Clock, MessageCircle, Navigation } from "lucide-react";
 import Seo from "@/components/Seo";
 import SchemaMarkup from "@/components/SchemaMarkup";
-import { locations } from "@/data/locations";
+import type { ClubLocation } from "@/data/locations";
 import { getPageSeo } from "@/seo";
 
-const LocationPage = () => {
-  const routerLocation = useRouterLocation();
-  const slug = routerLocation.pathname.slice(1);
-  const location = locations.find((l) => l.slug === slug);
-
-  if (!location) return <Navigate to="/" replace />;
+const LocationPage = ({ location }: { location: ClubLocation }) => {
+  const { pathname } = useLocation();
 
   return (
     <>
-      <Seo seo={getPageSeo(routerLocation.pathname)} />
+      <Seo seo={getPageSeo(pathname)} />
       <SchemaMarkup location={location} />
 
       {/* Hero */}
